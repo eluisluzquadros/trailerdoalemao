@@ -1,0 +1,19 @@
+{
+  "products": [
+    { "id": "fruki-lata-350", "sourceName": "Fruki Lata 350 ml", "categoryId": "bebidas", "name": "Fruki lata 350 ml", "description": "Refrigerante Fruki.", "price": 700, "sort": 5, "isAddon": false, "needsReview": false },
+    { "id": "fruki-200", "sourceName": "Refri 200 ml", "categoryId": "bebidas", "name": "Refrigerante 200 ml", "description": "Refrigerante em garrafinha de 200 ml.", "price": 400, "sort": 6, "isAddon": false, "needsReview": false }
+  ],
+  "sort": {
+    "coca-2l": 7,
+    "coca-2l-zero": 8,
+    "fruki-2l": 9,
+    "del-valle-uva-290": 10,
+    "del-valle-pessego-290": 11,
+    "gatorade": 12,
+    "red-bull-250": 13,
+    "agua-com-gas": 14,
+    "agua-sem-gas": 15,
+    "cerveja-schin": 16,
+    "cerveja-budweiser": 17
+  }
+}

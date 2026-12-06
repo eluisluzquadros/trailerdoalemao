@@ -2,6 +2,7 @@ import type {Category,Product,Zone,Settings,Order,Quote,OrderInput} from '../lib
 import seedData from '../../data/seed.json';
 import menuUpdate from '../../data/menu-update-2026-12-06.json';
 import priceCorrections from '../../data/menu-price-corrections-2026-12-06.json';
+import drinksFix from '../../data/menu-drinks-fix-2026-12-06.json';
 
 // Subset of the Cloudflare D1 API used by the app. Production injects env.DB;
 // tests inject an adapter over node:sqlite (tests/sqlite-d1.ts).
@@ -59,6 +60,14 @@ async function applyImports(d:SqlDatabase){
   await d.batch([
    ...Object.entries(data.prices).map(([productId,price])=>q('UPDATE products SET price=? WHERE id=?',price,productId)),
    q('INSERT INTO imports VALUES(?,?)','menu-price-corrections-2026-12-06',now)
+  ]);
+ }
+ if(!done.has('menu-drinks-fix-2026-12-06')){
+  const data=drinksFix as unknown as {products:ImportProduct[];sort:Record<string,number>};
+  await d.batch([
+   ...data.products.map(p=>q('INSERT INTO products(id,category_id,name,description,price,sort,is_addon,needs_review,source_name) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET category_id=excluded.category_id,name=excluded.name,description=excluded.description,price=excluded.price,sort=excluded.sort,is_addon=excluded.is_addon,needs_review=excluded.needs_review,source_name=excluded.source_name',p.id,p.categoryId,p.name,p.description,p.price,p.sort,+p.isAddon,+p.needsReview,p.sourceName)),
+   ...Object.entries(data.sort).map(([productId,sort])=>q('UPDATE products SET sort=? WHERE id=?',sort,productId)),
+   q('INSERT INTO imports VALUES(?,?)','menu-drinks-fix-2026-12-06',now)
   ]);
  }
 }
