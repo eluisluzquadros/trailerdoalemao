@@ -2,7 +2,7 @@ import { z } from 'zod';
 import type {Product,Zone,Settings,Quote} from '../lib/types';
 export class AppError extends Error {constructor(message:string,public status=400){super(message);}}
 export const itemSchema=z.object({productId:z.string().min(1),quantity:z.number().int().min(1).max(30),addonIds:z.array(z.string()).max(10).default([]),note:z.string().trim().max(300).default('')});
-export const quoteSchema=z.object({items:z.array(itemSchema).min(1).max(50),fulfillment:z.enum(['delivery','pickup','dinein']),zoneId:z.string().optional()});
+export const quoteSchema=z.object({items:z.array(itemSchema).min(1).max(50),fulfillment:z.enum(['delivery','pickup']),zoneId:z.string().optional()});
 export const paymentSchema=z.discriminatedUnion('method',[
  z.object({method:z.literal('card'),cardType:z.enum(['credit','debit','food','meal']),banrisul:z.boolean()}).refine(p=>!p.banrisul||p.cardType==='debit','Cartão Banrisul é aceito somente no débito.'),
  z.object({method:z.literal('pix')}),
