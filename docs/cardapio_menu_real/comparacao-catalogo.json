@@ -1,0 +1,342 @@
+{
+  "date": "2026-10-12",
+  "source": "Fotos do cardápio impresso",
+  "rows": [
+    {
+      "id": "xis-salada",
+      "name": "Xis salada",
+      "appPrice": 2500,
+      "photoPrice": 2700,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-calabresa",
+      "name": "Xis calabresa",
+      "appPrice": 2500,
+      "photoPrice": 2700,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-frango",
+      "name": "Xis frango",
+      "appPrice": 2500,
+      "photoPrice": 2700,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-fricasse",
+      "name": "Xis fricassê",
+      "appPrice": 3000,
+      "photoPrice": 3200,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-frango-catupiry",
+      "name": "Xis frango catupiry",
+      "appPrice": 3000,
+      "photoPrice": 3200,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-strogonoff",
+      "name": "Xis strogonoff",
+      "appPrice": 3000,
+      "photoPrice": 3500,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-bacon",
+      "name": "Xis bacon",
+      "appPrice": 3500,
+      "photoPrice": 3700,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-coracao",
+      "name": "Xis coração",
+      "appPrice": 3500,
+      "photoPrice": 3700,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-3-sabores-frango-bacon-coracao",
+      "name": "Xis 3 sabores (frango, bacon, coração)",
+      "appPrice": 3500,
+      "photoPrice": 3700,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-4-sabores-frango-bacon-coracao-calabresa",
+      "name": "Xis 4 sabores (frango, bacon, coração, calabresa)",
+      "appPrice": 3500,
+      "photoPrice": 4000,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-5-sabores-frango-bacon-coracao-calabresa-bife",
+      "name": "Xis 5 sabores (frango, bacon, coração, calabresa, bife)",
+      "appPrice": 4000,
+      "photoPrice": 4500,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-file",
+      "name": "Xis filé",
+      "appPrice": 4000,
+      "photoPrice": 4500,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-picanha",
+      "name": "Xis picanha",
+      "appPrice": 4000,
+      "photoPrice": 4500,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-lombo-de-porco-c-abacaxi",
+      "name": "Xis lombo de porco c/ abacaxi",
+      "appPrice": 3000,
+      "photoPrice": 3200,
+      "status": "Divergente"
+    },
+    {
+      "id": "xis-lombo",
+      "name": "Xis lombo",
+      "appPrice": 2800,
+      "photoPrice": 3000,
+      "status": "Divergente"
+    },
+    {
+      "id": "dog-1-salsicha",
+      "name": "Dog 1 salsicha",
+      "appPrice": 1800,
+      "photoPrice": 2000,
+      "status": "Divergente"
+    },
+    {
+      "id": "dog-2-salsichas",
+      "name": "Dog 2 salsichas",
+      "appPrice": 2000,
+      "photoPrice": 2200,
+      "status": "Divergente"
+    },
+    {
+      "id": "dog-1-linguica",
+      "name": "Dog 1 linguiça",
+      "appPrice": 2200,
+      "photoPrice": 2400,
+      "status": "Divergente"
+    },
+    {
+      "id": "dog-2-linguicas",
+      "name": "Dog 2 linguiças",
+      "appPrice": 2500,
+      "photoPrice": 2700,
+      "status": "Divergente"
+    },
+    {
+      "id": "dog-frango",
+      "name": "Dog frango",
+      "appPrice": 2500,
+      "photoPrice": 2700,
+      "status": "Divergente"
+    },
+    {
+      "id": "hamburguer-carne",
+      "name": "Hambúrguer carne",
+      "appPrice": 2000,
+      "photoPrice": 2200,
+      "status": "Divergente"
+    },
+    {
+      "id": "hamburguer-frango",
+      "name": "Hambúrguer frango",
+      "appPrice": 2000,
+      "photoPrice": 2200,
+      "status": "Divergente"
+    },
+    {
+      "id": "hamburguer-coracao",
+      "name": "Hambúrguer coração",
+      "appPrice": 2500,
+      "photoPrice": 2700,
+      "status": "Divergente"
+    },
+    {
+      "id": "hamburguer-bacon",
+      "name": "Hambúrguer bacon",
+      "appPrice": 2500,
+      "photoPrice": 2700,
+      "status": "Divergente"
+    },
+    {
+      "id": "hamburguer-strogonoff",
+      "name": "Hambúrguer strogonoff",
+      "appPrice": 2500,
+      "photoPrice": 2700,
+      "status": "Divergente"
+    },
+    {
+      "id": "hamburguer-file",
+      "name": "Hambúrguer filé",
+      "appPrice": 3000,
+      "photoPrice": 3000,
+      "status": "Confere"
+    },
+    {
+      "id": "combo-hamburguer-somente-carne",
+      "name": "Combo hambúrguer (somente carne)",
+      "appPrice": 3000,
+      "photoPrice": 3200,
+      "status": "Divergente"
+    },
+    {
+      "id": "torrada",
+      "name": "Torrada",
+      "appPrice": 1000,
+      "photoPrice": 1300,
+      "status": "Divergente"
+    },
+    {
+      "id": "prensado",
+      "name": "Prensado",
+      "appPrice": 1300,
+      "photoPrice": 1600,
+      "status": "Divergente"
+    },
+    {
+      "id": "prensado-com-bife",
+      "name": "Prensado com bife",
+      "appPrice": 2200,
+      "photoPrice": 2500,
+      "status": "Divergente"
+    },
+    {
+      "id": "pastel-carne",
+      "name": "Pastel carne",
+      "appPrice": 2000,
+      "photoPrice": 2200,
+      "status": "Divergente"
+    },
+    {
+      "id": "pastel-frango",
+      "name": "Pastel frango",
+      "appPrice": 2000,
+      "photoPrice": 2200,
+      "status": "Divergente"
+    },
+    {
+      "id": "pastel-calabresa",
+      "name": "Pastel calabresa",
+      "appPrice": 2000,
+      "photoPrice": 2200,
+      "status": "Divergente"
+    },
+    {
+      "id": "pastel-coracao",
+      "name": "Pastel coração",
+      "appPrice": 2000,
+      "photoPrice": 2200,
+      "status": "Divergente"
+    },
+    {
+      "id": "pastel-queijo",
+      "name": "Pastel queijo",
+      "appPrice": 2000,
+      "photoPrice": 2200,
+      "status": "Divergente"
+    },
+    {
+      "id": "pastel-frango-com-catupiry",
+      "name": "Pastel frango com catupiry",
+      "appPrice": 2000,
+      "photoPrice": 2200,
+      "status": "Divergente"
+    },
+    {
+      "id": "pastel-chocolate",
+      "name": "Pastel chocolate",
+      "appPrice": 2000,
+      "photoPrice": 2200,
+      "status": "Divergente"
+    },
+    {
+      "id": "fritas-250g",
+      "name": "Fritas 250g",
+      "appPrice": 2000,
+      "photoPrice": 2800,
+      "status": "Divergente"
+    },
+    {
+      "id": "fritas-500g",
+      "name": "Fritas 500g",
+      "appPrice": 3000,
+      "photoPrice": 3500,
+      "status": "Divergente"
+    },
+    {
+      "id": "fritas-250g-cheddar-catupiry-bacon-ou-calabresa",
+      "name": "Fritas 250g (cheddar, catupiry, bacon ou calabresa)",
+      "appPrice": 3000,
+      "photoPrice": 4000,
+      "status": "Divergente"
+    },
+    {
+      "id": "fritas-500g-cheddar-catupiry-bacon-ou-calabresa",
+      "name": "Fritas 500g (cheddar, catupiry, bacon ou calabresa)",
+      "appPrice": 4000,
+      "photoPrice": 4500,
+      "status": "Divergente"
+    },
+    {
+      "id": "bauru-file",
+      "name": "Bauru filé",
+      "appPrice": 5000,
+      "photoPrice": 5500,
+      "status": "Divergente"
+    },
+    {
+      "id": "bauru-picanha",
+      "name": "Bauru picanha",
+      "appPrice": 5000,
+      "photoPrice": 5500,
+      "status": "Divergente"
+    },
+    {
+      "id": "cheddar",
+      "name": "Cheddar",
+      "appPrice": 100,
+      "photoPrice": null,
+      "status": "Não aparece nas fotos"
+    },
+    {
+      "id": "catupiry",
+      "name": "Catupiry",
+      "appPrice": 100,
+      "photoPrice": 100,
+      "status": "Confere"
+    },
+    {
+      "id": "ovo",
+      "name": "Ovo",
+      "appPrice": 100,
+      "photoPrice": 100,
+      "status": "Confere"
+    },
+    {
+      "id": "cebola",
+      "name": "Cebola",
+      "appPrice": 100,
+      "photoPrice": 100,
+      "status": "Confere"
+    },
+    {
+      "id": "queijo-mussarela-fatia",
+      "name": "Queijo mussarela fatia",
+      "appPrice": 200,
+      "photoPrice": 200,
+      "status": "Confere"
+    }
+  ]
+}

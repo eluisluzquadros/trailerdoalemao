@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/styles/cinematic-hero.css"
+        ],
+        "createdAt": "2026-12-06T22:34:38.489Z",
+        "reason": "Claude triage: L26 .xis-steam i usa border-left translúcido + border-radius 50% + blur como fio de vapor animado, não é borda de card"
+      }
+    ]
+  }
+}

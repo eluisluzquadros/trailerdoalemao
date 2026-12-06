@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.npm-cache/
+.env*
+!.env.example
+.local/
+data/*.sqlite*
+tmp/
+test-results/
+playwright-report/
+*.tsbuildinfo
+# Cloudflare / OpenNext
+.open-next/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+cloudflare-env.d.ts

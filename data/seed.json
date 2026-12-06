@@ -1,0 +1,797 @@
+{
+  "categories": [
+    {
+      "id": "xis",
+      "name": "Xis",
+      "sort": 0
+    },
+    {
+      "id": "hamburguer",
+      "name": "Hambúrguer",
+      "sort": 1
+    },
+    {
+      "id": "cachorro-quente",
+      "name": "Cachorro quente",
+      "sort": 2
+    },
+    {
+      "id": "bauru",
+      "name": "Bauru",
+      "sort": 3
+    },
+    {
+      "id": "pastel",
+      "name": "Pastel",
+      "sort": 4
+    },
+    {
+      "id": "torrada",
+      "name": "Torrada",
+      "sort": 5
+    },
+    {
+      "id": "fritas",
+      "name": "Fritas",
+      "sort": 6
+    },
+    {
+      "id": "adicionais",
+      "name": "Adicionais",
+      "sort": 7
+    }
+  ],
+  "products": [
+    {
+      "id": "xis-salada",
+      "name": "Xis salada",
+      "sourceName": "XIS SALADA",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 2700,
+      "sort": 0,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-calabresa",
+      "name": "Xis calabresa",
+      "sourceName": "XIS CALABRESA",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 2700,
+      "sort": 1,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-frango",
+      "name": "Xis frango",
+      "sourceName": "XIS FRANGO",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 2700,
+      "sort": 2,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-fricasse",
+      "name": "Xis fricassê",
+      "sourceName": "XIS FRICASSÊ",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 3200,
+      "sort": 3,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-frango-catupiry",
+      "name": "Xis frango catupiry",
+      "sourceName": "XIS FRANGO CATUPIRY: 30,00",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 3200,
+      "sort": 4,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-strogonoff",
+      "name": "Xis strogonoff",
+      "sourceName": "XIS STROGONOFF: 30,00",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 3500,
+      "sort": 5,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-bacon",
+      "name": "Xis bacon",
+      "sourceName": "XIS BACON: 35,00",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 3700,
+      "sort": 6,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-coracao",
+      "name": "Xis coração",
+      "sourceName": "XIS CORAÇÃO: 35,00",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 3700,
+      "sort": 7,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-3-sabores-frango-bacon-coracao",
+      "name": "Xis 3 sabores (frango, bacon, coração)",
+      "sourceName": "XIS 3 SABORES (Frango, Bacon, Coração): 35,00",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 3700,
+      "sort": 8,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-4-sabores-frango-bacon-coracao-calabresa",
+      "name": "Xis 4 sabores (frango, bacon, coração, calabresa)",
+      "sourceName": "XIS 4 SABORES (Frango, Bacon, Coração, Calabresa): 35,00",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 4000,
+      "sort": 9,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-5-sabores-frango-bacon-coracao-calabresa-bife",
+      "name": "Xis 5 sabores (frango, bacon, coração, calabresa, bife)",
+      "sourceName": "XIS 5 SABORES (Frango, Bacon, Coração, Calabresa, Bife): 40,00",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 4500,
+      "sort": 10,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-file",
+      "name": "Xis filé",
+      "sourceName": "XIS FILÉ: 40,00",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 4500,
+      "sort": 11,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-picanha",
+      "name": "Xis picanha",
+      "sourceName": "XIS PICANHA: 40,00",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 4500,
+      "sort": 12,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-lombo-de-porco-c-abacaxi",
+      "name": "Xis lombo de porco c/ abacaxi",
+      "sourceName": "XIS LOMBO DE PORCO C/ ABACAXI: 30,00",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 3200,
+      "sort": 13,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "xis-lombo",
+      "name": "Xis lombo",
+      "sourceName": "XIS LOMBO: 28,00",
+      "categoryId": "xis",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo e Ovo",
+      "price": 3000,
+      "sort": 14,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "dog-1-salsicha",
+      "name": "Dog 1 salsicha",
+      "sourceName": "DOG 1 SALSICHA: 18,00",
+      "categoryId": "cachorro-quente",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo, Catchup e Mostarda",
+      "price": 2000,
+      "sort": 15,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "dog-2-salsichas",
+      "name": "Dog 2 salsichas",
+      "sourceName": "DOG 2 SALSICHAS: 20,00",
+      "categoryId": "cachorro-quente",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo, Catchup e Mostarda",
+      "price": 2200,
+      "sort": 16,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "dog-1-linguica",
+      "name": "Dog 1 linguiça",
+      "sourceName": "DOG 1 LINGUIÇA: 22,00",
+      "categoryId": "cachorro-quente",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo, Catchup e Mostarda",
+      "price": 2400,
+      "sort": 17,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "dog-2-linguicas",
+      "name": "Dog 2 linguiças",
+      "sourceName": "DOG 2 LINGUIÇAS: 25,00",
+      "categoryId": "cachorro-quente",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo, Catchup e Mostarda",
+      "price": 2700,
+      "sort": 18,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "dog-frango",
+      "name": "Dog frango",
+      "sourceName": "DOG FRANGO: 25,00",
+      "categoryId": "cachorro-quente",
+      "description": "Maionese Caseira, Grãos, Alface, Tomate, Queijo, Catchup e Mostarda",
+      "price": 2700,
+      "sort": 19,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "hamburguer-carne",
+      "name": "Hambúrguer carne",
+      "sourceName": "HAMBÚRGUER CARNE: 20,00",
+      "categoryId": "hamburguer",
+      "description": "Maionese Caseira, Alface, Tomate, Queijo, Catchup e Ovo",
+      "price": 2200,
+      "sort": 20,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "hamburguer-frango",
+      "name": "Hambúrguer frango",
+      "sourceName": "HAMBÚRGUER FRANGO: 20,00",
+      "categoryId": "hamburguer",
+      "description": "Maionese Caseira, Alface, Tomate, Queijo, Catchup e Ovo",
+      "price": 2200,
+      "sort": 21,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "hamburguer-coracao",
+      "name": "Hambúrguer coração",
+      "sourceName": "HAMBÚRGUER CORAÇÃO: 25,00",
+      "categoryId": "hamburguer",
+      "description": "Maionese Caseira, Alface, Tomate, Queijo, Catchup e Ovo",
+      "price": 2700,
+      "sort": 22,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "hamburguer-bacon",
+      "name": "Hambúrguer bacon",
+      "sourceName": "HAMBÚRGUER BACON: 25,00",
+      "categoryId": "hamburguer",
+      "description": "Maionese Caseira, Alface, Tomate, Queijo, Catchup e Ovo",
+      "price": 2700,
+      "sort": 23,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "hamburguer-strogonoff",
+      "name": "Hambúrguer strogonoff",
+      "sourceName": "HAMBÚRGUER STROGONOFF: 25,00",
+      "categoryId": "hamburguer",
+      "description": "Maionese Caseira, Alface, Tomate, Queijo, Catchup e Ovo",
+      "price": 2700,
+      "sort": 24,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "hamburguer-file",
+      "name": "Hambúrguer filé",
+      "sourceName": "HAMBÚRGUER FILÉ: 35,00",
+      "categoryId": "hamburguer",
+      "description": "Maionese Caseira, Alface, Tomate, Queijo, Catchup e Ovo",
+      "price": 3500,
+      "sort": 25,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "combo-hamburguer-somente-carne",
+      "name": "Combo hambúrguer (somente carne)",
+      "sourceName": "COMBO HAMBÚRGUER (somente carne): 30,00",
+      "categoryId": "hamburguer",
+      "description": "Maionese Caseira, Alface, Tomate, Queijo, Catchup e Ovo",
+      "price": 3200,
+      "sort": 26,
+      "isAddon": false,
+      "needsReview": true
+    },
+    {
+      "id": "torrada",
+      "name": "Torrada",
+      "sourceName": "TORRADA: 10,00",
+      "categoryId": "torrada",
+      "description": "",
+      "price": 1300,
+      "sort": 27,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "prensado",
+      "name": "Prensado",
+      "sourceName": "PRENSADO: 13,00",
+      "categoryId": "torrada",
+      "description": "",
+      "price": 1600,
+      "sort": 28,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "prensado-com-bife",
+      "name": "Prensado com bife",
+      "sourceName": "PRENSADO COM BIFE: 22,00",
+      "categoryId": "torrada",
+      "description": "",
+      "price": 2500,
+      "sort": 29,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "pastel-carne",
+      "name": "Pastel carne",
+      "sourceName": "PASTEL CARNE: 20,00",
+      "categoryId": "pastel",
+      "description": "",
+      "price": 2200,
+      "sort": 30,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "pastel-frango",
+      "name": "Pastel frango",
+      "sourceName": "PASTEL FRANGO: 20,00",
+      "categoryId": "pastel",
+      "description": "",
+      "price": 2200,
+      "sort": 31,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "pastel-calabresa",
+      "name": "Pastel calabresa",
+      "sourceName": "PASTEL CALABRESA: 20,00",
+      "categoryId": "pastel",
+      "description": "",
+      "price": 2200,
+      "sort": 32,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "pastel-coracao",
+      "name": "Pastel coração",
+      "sourceName": "PASTEL CORAÇÃO: 26,00",
+      "categoryId": "pastel",
+      "description": "",
+      "price": 2600,
+      "sort": 33,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "pastel-queijo",
+      "name": "Pastel queijo",
+      "sourceName": "PASTEL QUEIJO: 20,00",
+      "categoryId": "pastel",
+      "description": "",
+      "price": 2200,
+      "sort": 34,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "pastel-frango-com-catupiry",
+      "name": "Pastel frango com catupiry",
+      "sourceName": "PASTEL FRANGO COM CATUPIRY: 20,00",
+      "categoryId": "pastel",
+      "description": "",
+      "price": 2200,
+      "sort": 35,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "pastel-chocolate",
+      "name": "Pastel chocolate",
+      "sourceName": "PASTEL CHOCOLATE: 20,00",
+      "categoryId": "pastel",
+      "description": "",
+      "price": 2200,
+      "sort": 36,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "fritas-250g",
+      "name": "Fritas 250g",
+      "sourceName": "FRITAS 250G: 20,00",
+      "categoryId": "fritas",
+      "description": "",
+      "price": 2800,
+      "sort": 37,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "fritas-500g",
+      "name": "Fritas 500g",
+      "sourceName": "FRITAS 500G: 30,00",
+      "categoryId": "fritas",
+      "description": "",
+      "price": 3500,
+      "sort": 38,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "fritas-250g-cheddar-catupiry-bacon-ou-calabresa",
+      "name": "Fritas 250g (cheddar, catupiry, bacon ou calabresa)",
+      "sourceName": "FRITAS 250G (Cheddar, Catupiry, Bacon ou Calabresa): 30,00",
+      "categoryId": "fritas",
+      "description": "",
+      "price": 4000,
+      "sort": 39,
+      "isAddon": false,
+      "needsReview": true
+    },
+    {
+      "id": "fritas-500g-cheddar-catupiry-bacon-ou-calabresa",
+      "name": "Fritas 500g (cheddar, catupiry, bacon ou calabresa)",
+      "sourceName": "FRITAS 500G (Cheddar, Catupiry, Bacon ou Calabresa): 40,00",
+      "categoryId": "fritas",
+      "description": "",
+      "price": 4500,
+      "sort": 40,
+      "isAddon": false,
+      "needsReview": true
+    },
+    {
+      "id": "bauru-file",
+      "name": "Bauru filé",
+      "sourceName": "BAURU FILÉ: 50,00",
+      "categoryId": "bauru",
+      "description": "",
+      "price": 5500,
+      "sort": 41,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "bauru-picanha",
+      "name": "Bauru picanha",
+      "sourceName": "BAURU PICANHA: 50,00",
+      "categoryId": "bauru",
+      "description": "",
+      "price": 5500,
+      "sort": 42,
+      "isAddon": false,
+      "needsReview": false
+    },
+    {
+      "id": "cheddar",
+      "name": "Cheddar",
+      "sourceName": "CHEDDAR: 1,00",
+      "categoryId": "adicionais",
+      "description": "",
+      "price": 100,
+      "sort": 43,
+      "isAddon": true,
+      "needsReview": false
+    },
+    {
+      "id": "catupiry",
+      "name": "Catupiry",
+      "sourceName": "CATUPIRY: 1,00",
+      "categoryId": "adicionais",
+      "description": "",
+      "price": 100,
+      "sort": 44,
+      "isAddon": true,
+      "needsReview": false
+    },
+    {
+      "id": "ovo",
+      "name": "Ovo",
+      "sourceName": "OVO: 1,00",
+      "categoryId": "adicionais",
+      "description": "",
+      "price": 100,
+      "sort": 45,
+      "isAddon": true,
+      "needsReview": false
+    },
+    {
+      "id": "cebola",
+      "name": "Cebola",
+      "sourceName": "CEBOLA: 1,00",
+      "categoryId": "adicionais",
+      "description": "",
+      "price": 100,
+      "sort": 46,
+      "isAddon": true,
+      "needsReview": false
+    },
+    {
+      "id": "queijo-mussarela-fatia",
+      "name": "Queijo mussarela fatia",
+      "sourceName": "QUEIJO MUSSARELA FATIA: 2,00",
+      "categoryId": "adicionais",
+      "description": "",
+      "price": 200,
+      "sort": 47,
+      "isAddon": true,
+      "needsReview": false
+    }
+  ],
+  "zones": [
+    {
+      "id": "eldorado-do-sul-sans-souci",
+      "city": "Eldorado do Sul",
+      "neighborhood": "Sans Souci",
+      "fee": 1500,
+      "active": true
+    },
+    {
+      "id": "guaiba-alegria",
+      "city": "Guaíba",
+      "neighborhood": "Alegria",
+      "fee": 1000,
+      "active": true
+    },
+    {
+      "id": "guaiba-alvorada",
+      "city": "Guaíba",
+      "neighborhood": "Alvorada",
+      "fee": 700,
+      "active": true
+    },
+    {
+      "id": "guaiba-bom-fim",
+      "city": "Guaíba",
+      "neighborhood": "Bom Fim",
+      "fee": 1200,
+      "active": true
+    },
+    {
+      "id": "guaiba-centro",
+      "city": "Guaíba",
+      "neighborhood": "Centro",
+      "fee": 700,
+      "active": true
+    },
+    {
+      "id": "guaiba-chacara-das-paineiras",
+      "city": "Guaíba",
+      "neighborhood": "Chacara Das Paineiras",
+      "fee": 700,
+      "active": true
+    },
+    {
+      "id": "guaiba-cohab-santa-rita",
+      "city": "Guaíba",
+      "neighborhood": "Cohab/Santa Rita",
+      "fee": 600,
+      "active": true
+    },
+    {
+      "id": "guaiba-colina",
+      "city": "Guaíba",
+      "neighborhood": "Colina",
+      "fee": 800,
+      "active": true
+    },
+    {
+      "id": "guaiba-columbia-city",
+      "city": "Guaíba",
+      "neighborhood": "Columbia City",
+      "fee": 1200,
+      "active": true
+    },
+    {
+      "id": "guaiba-coronel-nassuca",
+      "city": "Guaíba",
+      "neighborhood": "Coronel Nassuca",
+      "fee": 700,
+      "active": true
+    },
+    {
+      "id": "guaiba-engenho",
+      "city": "Guaíba",
+      "neighborhood": "Engenho",
+      "fee": 700,
+      "active": true
+    },
+    {
+      "id": "guaiba-ermo",
+      "city": "Guaíba",
+      "neighborhood": "Ermo",
+      "fee": 700,
+      "active": true
+    },
+    {
+      "id": "guaiba-fatima",
+      "city": "Guaíba",
+      "neighborhood": "Fátima",
+      "fee": 700,
+      "active": true
+    },
+    {
+      "id": "guaiba-florida",
+      "city": "Guaíba",
+      "neighborhood": "Florida",
+      "fee": 1000,
+      "active": true
+    },
+    {
+      "id": "guaiba-ipe",
+      "city": "Guaíba",
+      "neighborhood": "Ipê",
+      "fee": 300,
+      "active": true
+    },
+    {
+      "id": "guaiba-jardim-dos-lagos",
+      "city": "Guaíba",
+      "neighborhood": "Jardim Dos Lagos",
+      "fee": 1200,
+      "active": true
+    },
+    {
+      "id": "guaiba-jardim-iolanda",
+      "city": "Guaíba",
+      "neighborhood": "Jardim Iolanda",
+      "fee": 1200,
+      "active": true
+    },
+    {
+      "id": "guaiba-jardim-panorama",
+      "city": "Guaíba",
+      "neighborhood": "Jardim Panorama",
+      "fee": 700,
+      "active": true
+    },
+    {
+      "id": "guaiba-nova-guaiba",
+      "city": "Guaíba",
+      "neighborhood": "Nova Guaíba",
+      "fee": 1500,
+      "active": true
+    },
+    {
+      "id": "guaiba-parque-35",
+      "city": "Guaíba",
+      "neighborhood": "Parque 35",
+      "fee": 700,
+      "active": true
+    },
+    {
+      "id": "guaiba-parque-florida",
+      "city": "Guaíba",
+      "neighborhood": "Parque Florida",
+      "fee": 1200,
+      "active": true
+    },
+    {
+      "id": "guaiba-passo-fundo",
+      "city": "Guaíba",
+      "neighborhood": "Passo Fundo",
+      "fee": 1500,
+      "active": true
+    },
+    {
+      "id": "guaiba-sao-jorge",
+      "city": "Guaíba",
+      "neighborhood": "São Jorge",
+      "fee": 1200,
+      "active": true
+    },
+    {
+      "id": "guaiba-vila-nova",
+      "city": "Guaíba",
+      "neighborhood": "Vila Nova",
+      "fee": 700,
+      "active": true
+    }
+  ],
+  "settings": {
+    "name": "Trailer do Alemão",
+    "phone": "(51) 9950-11082",
+    "address": "Rua Aracaju, 611 · Santa Rita, Guaíba/RS · 92708-190",
+    "whatsapp": "https://wa.me/message/74BHGP5HWLKBK1",
+    "instagram": "https://www.instagram.com/_trailerdoalemao/",
+    "estimatedMinutes": 60,
+    "temporarilyClosed": false,
+    "hours": [
+      {
+        "day": 0,
+        "opens": "18:30",
+        "closes": "22:30",
+        "closed": false
+      },
+      {
+        "day": 1,
+        "opens": "18:30",
+        "closes": "23:00",
+        "closed": true
+      },
+      {
+        "day": 2,
+        "opens": "18:30",
+        "closes": "23:00",
+        "closed": false
+      },
+      {
+        "day": 3,
+        "opens": "18:30",
+        "closes": "23:00",
+        "closed": false
+      },
+      {
+        "day": 4,
+        "opens": "18:30",
+        "closes": "23:00",
+        "closed": false
+      },
+      {
+        "day": 5,
+        "opens": "18:30",
+        "closes": "23:00",
+        "closed": false
+      },
+      {
+        "day": 6,
+        "opens": "18:30",
+        "closes": "23:00",
+        "closed": false
+      }
+    ]
+  }
+}

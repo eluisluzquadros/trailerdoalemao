@@ -1,0 +1,7 @@
+'use client';
+import {useRouter} from 'next/navigation';
+import {useState} from 'react';
+import {LockKeyhole,ArrowRight} from 'lucide-react';
+import {post} from '@/components/store';
+import {Field,Notice} from '@/components/ui';
+export default function Auth(){const router=useRouter();const [error,setError]=useState(''),[busy,setBusy]=useState(false);async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);setError('');const f=new FormData(e.currentTarget);try{await post('auth/login',{email:f.get('email'),password:f.get('password')});router.push('/admin');}catch(e){setError((e as Error).message);setBusy(false);}}return <main id="main" className="auth-page"><div className="auth-card"><LockKeyhole size={28} strokeWidth={1.3}/><span className="eyebrow rust">ESPAÇO DA EQUIPE</span><h1 className="page-title">Olá, Alemão.</h1><p className="page-intro">Entre para cuidar do cardápio e acompanhar os pedidos do trailer.</p><form onSubmit={submit}><Field label="E-mail"><input name="email" type="email" autoComplete="username" required placeholder="seu@email.com"/></Field><Field label="Senha"><input name="password" type="password" autoComplete="current-password" required/></Field>{error&&<Notice error>{error}</Notice>}<button className="button primary wide" disabled={busy}>{busy?'Entrando…':'Entrar no painel'}<ArrowRight size={18}/></button></form></div></main>;}

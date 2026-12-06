@@ -1,0 +1,9 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /auth
+Disallow: /checkout
+Disallow: /pedido/
+Disallow: /api/
+
+Sitemap: https://trailerdoalemao.com.br/sitemap.xml

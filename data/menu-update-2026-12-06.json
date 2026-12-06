@@ -1,0 +1,37 @@
+{
+  "category": { "id": "bebidas", "name": "Bebidas", "sort": 7 },
+  "prices": {
+    "xis-coracao": 4200,
+    "xis-4-sabores-frango-bacon-coracao-calabresa": 4500,
+    "xis-5-sabores-frango-bacon-coracao-calabresa-bife": 4700,
+    "xis-file": 5000,
+    "xis-picanha": 5000,
+    "hamburguer-coracao": 3200,
+    "hamburguer-file": 3500,
+    "pastel-coracao": 2600,
+    "bauru-file": 6500,
+    "bauru-picanha": 6500
+  },
+  "archive": ["xis-3-sabores-frango-bacon-coracao"],
+  "products": [
+    { "id": "xis-2-sabores", "sourceName": "XIS 2 SABORES", "categoryId": "xis", "name": "Xis 2 sabores", "description": "Escolha 2 sabores entre frango, bacon, coração e calabresa.", "price": 4200, "sort": 8, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "combo-hamburguer-somente-carne", "sourceName": "COMBO HAMBÚRGUER", "categoryId": "hamburguer", "name": "Combo hambúrguer", "description": "Escolha hambúrguer de carne ou frango.", "price": 3200, "sort": 0, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "coca-600", "sourceName": "Coca 600 ml", "categoryId": "bebidas", "name": "Coca-Cola 600 ml", "description": "Refrigerante Coca-Cola.", "price": 800, "sort": 0, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "coca-600-zero", "sourceName": "Coca 600 ml Zero", "categoryId": "bebidas", "name": "Coca-Cola Zero 600 ml", "description": "Refrigerante Coca-Cola Zero.", "price": 800, "sort": 1, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "coca-lata-350", "sourceName": "Coca lata 350 ml", "categoryId": "bebidas", "name": "Coca-Cola lata 350 ml", "description": "Refrigerante Coca-Cola.", "price": 700, "sort": 2, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "coca-lata-zero-350", "sourceName": "Coca lata Zero 350 ml", "categoryId": "bebidas", "name": "Coca-Cola Zero lata 350 ml", "description": "Refrigerante Coca-Cola Zero.", "price": 700, "sort": 3, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "coca-lata-310", "sourceName": "Coca lata 310 ml", "categoryId": "bebidas", "name": "Coca-Cola lata 310 ml", "description": "Refrigerante Coca-Cola.", "price": 600, "sort": 4, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "fruki-200", "sourceName": "Fruki 200 ml", "categoryId": "bebidas", "name": "Fruki 200 ml", "description": "Refrigerante Fruki.", "price": 400, "sort": 5, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "coca-2l", "sourceName": "Coca 2 litros", "categoryId": "bebidas", "name": "Coca-Cola 2 litros", "description": "Refrigerante Coca-Cola.", "price": 1500, "sort": 6, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "coca-2l-zero", "sourceName": "Coca 2 litros Zero", "categoryId": "bebidas", "name": "Coca-Cola Zero 2 litros", "description": "Refrigerante Coca-Cola Zero.", "price": 1500, "sort": 7, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "fruki-2l", "sourceName": "Fruki 2 litros", "categoryId": "bebidas", "name": "Fruki 2 litros", "description": "Refrigerante Fruki.", "price": 1500, "sort": 8, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "del-valle-uva-290", "sourceName": "Del Valle Uva 290 ml", "categoryId": "bebidas", "name": "Del Valle Uva 290 ml", "description": "Suco Del Valle sabor uva.", "price": 800, "sort": 9, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "del-valle-pessego-290", "sourceName": "Del Valle Pêssego 290 ml", "categoryId": "bebidas", "name": "Del Valle Pêssego 290 ml", "description": "Suco Del Valle sabor pêssego.", "price": 800, "sort": 10, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "gatorade", "sourceName": "Gatorade", "categoryId": "bebidas", "name": "Gatorade", "description": "Bebida isotônica.", "price": 700, "sort": 11, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "red-bull-250", "sourceName": "Red Bull 250 ml", "categoryId": "bebidas", "name": "Red Bull 250 ml", "description": "Bebida energética.", "price": 1200, "sort": 12, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "agua-com-gas", "sourceName": "Água com gás", "categoryId": "bebidas", "name": "Água com gás", "description": "Água mineral com gás.", "price": 400, "sort": 13, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "agua-sem-gas", "sourceName": "Água sem gás", "categoryId": "bebidas", "name": "Água sem gás", "description": "Água mineral sem gás.", "price": 400, "sort": 14, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "cerveja-schin", "sourceName": "Schin", "categoryId": "bebidas", "name": "Cerveja Schin", "description": "Cerveja em lata.", "price": 600, "sort": 15, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] },
+    { "id": "cerveja-budweiser", "sourceName": "Budweiser", "categoryId": "bebidas", "name": "Cerveja Budweiser", "description": "Cerveja em lata.", "price": 800, "sort": 16, "available": true, "archived": false, "image": "", "illustrative": true, "isAddon": false, "needsReview": false, "addonIds": [] }
+  ]
+}
