@@ -1,14 +1,18 @@
 export type Category = {id:string; name:string; sort:number};
-export type Product = {id:string; categoryId:string; name:string; description:string; price:number; available:boolean; archived:boolean; image:string; illustrative:boolean; sort:number; isAddon:boolean; needsReview:boolean; addonIds:string[]};
+export type Product = {id:string; categoryId:string; name:string; description:string; price:number; available:boolean; archived:boolean; image:string; illustrative:boolean; sort:number; isAddon:boolean; needsReview:boolean; addonIds:string[]; flavors:Flavors|null};
+// Escolha de sabores: o cliente marca exatamente `pick` opções de `options`.
+export type Flavors = {pick:number; options:string[]};
 export type Zone = {id:string; city:string; neighborhood:string; fee:number; active:boolean};
 export type Hours = {day:number; opens:string; closes:string; closed:boolean};
-export type Settings = {name:string; phone:string; address:string; whatsapp:string; instagram:string; estimatedMinutes:number; temporarilyClosed:boolean; hours:Hours[]; pixKey:string};
+export type Settings = {name:string; phone:string; address:string; mapsUrl?:string; whatsapp:string; instagram:string; estimatedMinutes:number; temporarilyClosed:boolean; hours:Hours[]; pixKey:string};
 export type Catalog = {categories:Category[]; products:Product[]; addons:Product[]; zones:Zone[]; settings:Settings; status:{open:boolean; message:string}; payments:{enabled:boolean; pix:boolean; testMode:boolean}};
-export type CartItem = {key:string; productId:string; quantity:number; addonIds:string[]; note:string; name:string; unitPrice:number};
+export type CartItem = {key:string; productId:string; quantity:number; addonIds:string[]; flavors:string[]; note:string; name:string; unitPrice:number};
 export type PaymentChoice = {method:'card';cardType:'credit'|'debit'|'food'|'meal';banrisul:boolean}|{method:'pix'}|{method:'cash';needsChange:boolean;changeFor?:number};
-export type OrderInput = {items:Pick<CartItem,'productId'|'quantity'|'addonIds'|'note'>[]; fulfillment:'delivery'|'pickup'; zoneId?:string; customer:{name:string; phone:string; street?:string; number?:string; complement?:string}; queueWhenClosed?:boolean; payment:PaymentChoice; expectedTotal:number; requestId:string};
-export type Quote = {items:{productId:string; name:string; quantity:number; unitPrice:number; addons:{id:string;name:string;price:number}[]; note:string; total:number}[]; subtotal:number; deliveryFee:number; total:number; zone:Zone|null};
+export type OrderInput = {items:Pick<CartItem,'productId'|'quantity'|'addonIds'|'flavors'|'note'>[]; fulfillment:'delivery'|'pickup'; zoneId?:string; customer:{name:string; phone:string; street?:string; number?:string; complement?:string}; queueWhenClosed?:boolean; payment:PaymentChoice; expectedTotal:number; requestId:string};
+export type Quote = {items:{productId:string; name:string; quantity:number; unitPrice:number; addons:{id:string;name:string;price:number}[]; flavors?:string[]; note:string; total:number}[]; subtotal:number; deliveryFee:number; total:number; zone:Zone|null};
 export type Order = {id:string; number:number; paymentStatus:string; status:string; fulfillment:string; customer:OrderInput['customer']; quote:Quote; createdAt:string; reviewRequired:boolean; payment:PaymentChoice|null};
+// Link "Como chegar": o do painel (ficha do Google Maps) ou uma busca pelo endereço.
+export const mapsUrl=(s:Pick<Settings,'address'|'mapsUrl'>)=>s.mapsUrl||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.address.replace(/·/g,','));
 export const money=(value:number)=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value/100);
 export const normalize=(value:string)=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 

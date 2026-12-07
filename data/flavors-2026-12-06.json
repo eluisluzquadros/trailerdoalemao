@@ -1,0 +1,42 @@
+{
+  "products": {
+    "xis-2-sabores": {
+      "description": "Escolha 2 sabores entre frango, bacon, coração e calabresa.",
+      "flavors": {
+        "pick": 2,
+        "options": [
+          "Frango",
+          "Bacon",
+          "Coração",
+          "Calabresa"
+        ]
+      }
+    },
+    "xis-4-sabores-frango-bacon-coracao-calabresa": {
+      "description": "Escolha 4 sabores entre frango, bacon, coração, calabresa e bife.",
+      "flavors": {
+        "pick": 4,
+        "options": [
+          "Frango",
+          "Bacon",
+          "Coração",
+          "Calabresa",
+          "Bife"
+        ]
+      }
+    },
+    "combo-hamburguer-somente-carne": {
+      "description": "Hambúrguer de carne ou de frango.",
+      "flavors": {
+        "pick": 1,
+        "options": [
+          "Carne",
+          "Frango"
+        ]
+      }
+    }
+  },
+  "settings": {
+    "mapsUrl": "https://maps.google.com/?cid=3710365113464943772"
+  }
+}

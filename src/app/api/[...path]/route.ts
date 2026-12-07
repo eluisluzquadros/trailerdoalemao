@@ -1,6 +1,6 @@
 import {NextResponse} from 'next/server';
 import {z} from 'zod';
-import {randomUUID} from 'node:crypto';
+import {randomUUID,createHash} from 'node:crypto';
 import {connectCloudflareDatabase} from '@/server/cloudflare';
 import {categories,products,zones,settings,orders,orderById,toOrder,first,run,batch,stmt,type OrderRow} from '@/server/db';
 import {AppError,quoteSchema,quote,shopStatus,transitions} from '@/server/rules';
@@ -11,10 +11,13 @@ import type {Settings} from '@/lib/types';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 const string=z.string().trim();
-const productSchema=z.object({id:string.optional(),categoryId:string.min(1),name:string.min(2).max(120),description:string.max(800).default(''),price:z.number().int().min(0).max(1000000),available:z.boolean(),archived:z.boolean().default(false),image:z.union([z.literal(''),z.url().refine(v=>v.startsWith('https://'),'Use uma imagem HTTPS.')]).default(''),illustrative:z.boolean().default(true),sort:z.number().int().min(0).max(10000).default(0),isAddon:z.boolean().default(false),needsReview:z.boolean().default(false),addonIds:z.array(string).max(20).default([])});
+const productSchema=z.object({id:string.optional(),categoryId:string.min(1),name:string.min(2).max(120),description:string.max(800).default(''),price:z.number().int().min(0).max(1000000),available:z.boolean(),archived:z.boolean().default(false),image:z.union([z.literal(''),z.string().regex(/^\/api\/images\/[a-f0-9]{24}$/),z.url().refine(v=>v.startsWith('https://'),'Use uma imagem HTTPS.')]).default(''),illustrative:z.boolean().default(true),sort:z.number().int().min(0).max(10000).default(0),isAddon:z.boolean().default(false),needsReview:z.boolean().default(false),addonIds:z.array(string).max(20).default([]),flavors:z.object({pick:z.number().int().min(1).max(10),options:z.array(string.min(1).max(40)).min(1).max(12)}).refine(f=>new Set(f.options).size===f.options.length,'Sabores repetidos.').refine(f=>f.pick<=f.options.length,'A quantidade de sabores não pode passar do número de opções.').nullable().default(null)});
+// Fotos do painel: já reduzidas no navegador; aqui só conferimos tipo, tamanho e assinatura do arquivo.
+const IMAGE_MAX=1_000_000;
+const imageTypes:Record<string,(b:Uint8Array)=>boolean>={'image/webp':b=>String.fromCharCode(...b.slice(0,4))==='RIFF'&&String.fromCharCode(...b.slice(8,12))==='WEBP','image/jpeg':b=>b[0]===0xff&&b[1]===0xd8&&b[2]===0xff,'image/png':b=>b[0]===0x89&&b[1]===0x50&&b[2]===0x4e&&b[3]===0x47};
 const zoneSchema=z.object({id:string.optional(),city:string.min(2).max(80),neighborhood:string.min(2).max(80),fee:z.number().int().min(0).max(100000),active:z.boolean()});
 const hourSchema=z.object({day:z.number().int().min(0).max(6),opens:z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),closes:z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),closed:z.boolean()}).refine(h=>h.closed||h.opens<h.closes,'Fechamento deve ser após a abertura.');
-const settingsSchema=z.object({estimatedMinutes:z.number().int().min(10).max(240),temporarilyClosed:z.boolean(),hours:z.array(hourSchema).length(7).refine(h=>new Set(h.map(x=>x.day)).size===7)});
+const settingsSchema=z.object({address:string.min(5).max(200).optional(),mapsUrl:z.union([z.literal(''),z.url().refine(v=>/^https:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)/.test(v),'Use um link do Google Maps.')]).optional(),estimatedMinutes:z.number().int().min(10).max(240),temporarilyClosed:z.boolean(),hours:z.array(hourSchema).length(7).refine(h=>new Set(h.map(x=>x.day)).size===7)});
 async function handle(req:Request,{params}:{params:Promise<{path:string[]}>}){
  try{
  connectCloudflareDatabase();
@@ -24,6 +27,7 @@ async function handle(req:Request,{params}:{params:Promise<{path:string[]}>}){
  if(method==='GET'&&path==='catalog'){const [list,s,cats,zs]=await Promise.all([products(),settings(),categories(),zones()]);return json({categories:cats,products:list.filter(p=>!p.isAddon),addons:list.filter(p=>p.isAddon),zones:zs.filter(z=>z.active),settings:s,status:shopStatus(s),payments:paymentConfig()});}
  if(path==='quote'&&method==='POST')return json(quote(quoteSchema.parse(await body(req)),await products(),await zones()));
  if(path==='checkout'&&method==='POST')return json(await checkout(await body(req)));
+ if(path.startsWith('images/')&&method==='GET'){const id=path.slice(7);if(!/^[a-f0-9]{24}$/.test(id))throw new AppError('Imagem não encontrada.',404);const row=await first<{mime:string;data:string}>('SELECT mime,data FROM images WHERE id=?',id);if(!row)throw new AppError('Imagem não encontrada.',404);return new Response(Buffer.from(row.data,'base64'),{headers:{'Content-Type':row.mime,'Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff'}});}
  if(path.startsWith('order/')&&method==='GET'){const token=path.slice(6);if(!/^[a-f0-9]{64}$/.test(token))throw new AppError('Pedido não encontrado.',404);const row=await first<OrderRow>('SELECT * FROM orders WHERE token_hash=?',hash(token));if(!row)throw new AppError('Pedido não encontrado.',404);return json(toOrder(row));}
  if(path==='auth/login'&&method==='POST'){const input=z.object({email:z.email(),password:z.string().min(1).max(200)}).parse(await body(req));const session=await login(input.email,input.password);const response=json({email:session.email});response.cookies.set('trailer_session',session.token,{httpOnly:true,sameSite:'strict',secure:new URL(req.url).protocol==='https:',path:'/',maxAge:28800});return response;}
  if(path==='auth/logout'&&method==='POST'){await logout(req);const response=json({ok:true});response.cookies.set('trailer_session','',{httpOnly:true,path:'/',maxAge:0});return response;}
@@ -32,6 +36,13 @@ async function handle(req:Request,{params}:{params:Promise<{path:string[]}>}){
  await requireAdmin(req);
  if(path==='admin/daily'&&method==='GET'){const report=await dailyReport(new URL(req.url).searchParams.get('date')||undefined);if(new URL(req.url).searchParams.get('format')==='csv')return new Response(reportCsv(report),{headers:{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="pedidos-'+report.date+'.csv"','Cache-Control':'no-store'}});return json(report);}
  if(path==='admin/data'&&method==='GET'){const [cats,prods,zs,s,os]=await Promise.all([categories(),products(true),zones(),settings(),orders()]);return json({categories:cats,products:prods,zones:zs,settings:s,orders:os,payments:paymentConfig()});}
+ if(path==='admin/images'&&method==='POST'){
+ const mime=(req.headers.get('content-type')||'').split(';')[0].trim();const check=imageTypes[mime];if(!check)throw new AppError('Envie uma foto em JPG, PNG ou WebP.');
+ if(Number(req.headers.get('content-length')||0)>IMAGE_MAX)throw new AppError('Foto muito grande.',413);
+ const bytes=new Uint8Array(await req.arrayBuffer());if(!bytes.length||bytes.length>IMAGE_MAX)throw new AppError(bytes.length?'Foto muito grande.':'Foto vazia.',bytes.length?413:400);if(!check(bytes))throw new AppError('O arquivo não parece ser uma foto válida.');
+ const id=createHash('sha256').update(bytes).digest('hex').slice(0,24);
+ await run('INSERT OR IGNORE INTO images(id,mime,data,size,created_at) VALUES(?,?,?,?,?)',id,mime,Buffer.from(bytes).toString('base64'),bytes.length,new Date().toISOString());return json({url:'/api/images/'+id});
+ }
  if(path==='admin/products'&&method==='POST'){
  const p=productSchema.parse(await body(req)),id=p.id||randomUUID();
  if(!(await categories()).some(c=>c.id===p.categoryId))throw new AppError('Categoria não encontrada.');
@@ -39,7 +50,8 @@ async function handle(req:Request,{params}:{params:Promise<{path:string[]}>}){
  const all=await products(true);
  if(p.addonIds.some(a=>a===id||!all.some(x=>x.id===a&&x.isAddon&&!x.archived)))throw new AppError('Adicional inválido.');
  const old=all.find(x=>x.id===id);if(old&&old.isAddon!==p.isAddon)throw new AppError('Não é possível converter um produto existente em adicional.');
- await batch([stmt(`INSERT INTO products(id,category_id,name,description,price,available,archived,image,illustrative,sort,is_addon,needs_review) VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET category_id=excluded.category_id,name=excluded.name,description=excluded.description,price=excluded.price,available=excluded.available,archived=excluded.archived,image=excluded.image,illustrative=excluded.illustrative,sort=excluded.sort,needs_review=excluded.needs_review`,id,p.categoryId,p.name,p.description,p.price,+p.available,+p.archived,p.image,+p.illustrative,p.sort,+p.isAddon,+p.needsReview),stmt('DELETE FROM product_addons WHERE product_id=?',id),...p.addonIds.map(a=>stmt('INSERT INTO product_addons VALUES(?,?)',id,a))]);return json({id});
+ if(p.isAddon&&p.flavors)throw new AppError('Adicionais não têm escolha de sabores.');
+ await batch([stmt(`INSERT INTO products(id,category_id,name,description,price,available,archived,image,illustrative,sort,is_addon,needs_review,flavors_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET category_id=excluded.category_id,name=excluded.name,description=excluded.description,price=excluded.price,available=excluded.available,archived=excluded.archived,image=excluded.image,illustrative=excluded.illustrative,sort=excluded.sort,needs_review=excluded.needs_review,flavors_json=excluded.flavors_json`,id,p.categoryId,p.name,p.description,p.price,+p.available,+p.archived,p.image,+p.illustrative,p.sort,+p.isAddon,+p.needsReview,p.flavors?JSON.stringify(p.flavors):''),stmt('DELETE FROM product_addons WHERE product_id=?',id),...p.addonIds.map(a=>stmt('INSERT INTO product_addons VALUES(?,?)',id,a))]);return json({id});
  }
  if(path.startsWith('admin/products/')&&method==='DELETE'){
  const id=path.slice('admin/products/'.length);if(!(await products(true)).some(p=>p.id===id))throw new AppError('Produto não encontrado.',404);

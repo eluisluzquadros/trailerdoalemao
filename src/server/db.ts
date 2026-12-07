@@ -1,9 +1,10 @@
-import type {Category,Product,Zone,Settings,Order,Quote,OrderInput} from '../lib/types';
+import type {Flavors,Category,Product,Zone,Settings,Order,Quote,OrderInput} from '../lib/types';
 import seedData from '../../data/seed.json';
 import menuUpdate from '../../data/menu-update-2026-12-06.json';
 import priceCorrections from '../../data/menu-price-corrections-2026-12-06.json';
 import drinksFix from '../../data/menu-drinks-fix-2026-12-06.json';
 import clientFeedback from '../../data/client-feedback-2026-12-06.json';
+import flavorsImport from '../../data/flavors-2026-12-06.json';
 
 // Subset of the Cloudflare D1 API used by the app. Production injects env.DB;
 // tests inject an adapter over node:sqlite (tests/sqlite-d1.ts).
@@ -82,12 +83,21 @@ async function applyImports(d:SqlDatabase){
    q('INSERT INTO imports VALUES(?,?)','client-feedback-2026-12-06',now)
   ]);
  }
+ if(!done.has('flavors-2026-12-06')){
+  const data=flavorsImport as unknown as {products:Record<string,{description:string;flavors:Flavors}>;settings:{mapsUrl:string}};
+  await d.batch([
+   ...Object.entries(data.products).map(([id,p])=>q('UPDATE products SET description=?,flavors_json=? WHERE id=?',p.description,JSON.stringify(p.flavors),id)),
+   q("UPDATE settings SET json=json_set(json,'$.mapsUrl',?) WHERE id=1",data.settings.mapsUrl),
+   q('INSERT INTO imports VALUES(?,?)','flavors-2026-12-06',now)
+  ]);
+ }
 }
 
 export async function categories():Promise<Category[]>{return (await all<Category>('SELECT * FROM categories ORDER BY sort,name')).map(c=>({...c}));}
+function parseFlavors(raw:string):Flavors|null{if(!raw)return null;try{const v=JSON.parse(raw);return Number.isInteger(v?.pick)&&Array.isArray(v?.options)?{pick:v.pick,options:v.options.map(String)}:null;}catch{return null;}}
 export async function products(includeArchived=false):Promise<Product[]>{
  const links=await all<{product_id:string;addon_id:string}>('SELECT * FROM product_addons');
- return (await all<Product>(`SELECT id,category_id as categoryId,name,description,price,available,archived,image,illustrative,sort,is_addon as isAddon,needs_review as needsReview FROM products p ${includeArchived?'':'WHERE archived=0'} ORDER BY (SELECT c.sort FROM categories c WHERE c.id=p.category_id),p.sort,p.name`)).map(p=>({...p,available:!!p.available,archived:!!p.archived,illustrative:!!p.illustrative,isAddon:!!p.isAddon,needsReview:!!p.needsReview,addonIds:links.filter(l=>l.product_id===p.id).map(l=>l.addon_id)}));
+ return (await all<Product&{flavorsJson:string}>(`SELECT id,category_id as categoryId,name,description,price,available,archived,image,illustrative,sort,is_addon as isAddon,needs_review as needsReview,flavors_json as flavorsJson FROM products p ${includeArchived?'':'WHERE archived=0'} ORDER BY (SELECT c.sort FROM categories c WHERE c.id=p.category_id),p.sort,p.name`)).map(({flavorsJson,...p})=>({...p,flavors:parseFlavors(flavorsJson),available:!!p.available,archived:!!p.archived,illustrative:!!p.illustrative,isAddon:!!p.isAddon,needsReview:!!p.needsReview,addonIds:links.filter(l=>l.product_id===p.id).map(l=>l.addon_id)}));
 }
 export async function zones():Promise<Zone[]>{return (await all<Zone>('SELECT * FROM zones ORDER BY city,neighborhood')).map(z=>({...z,active:!!z.active}));}
 export async function settings():Promise<Settings>{const row=await first<{json:string}>('SELECT json FROM settings WHERE id=1');if(!row)throw new Error('Configurações ausentes.');const {pixQrImage:_qr,pixCopyPaste:_copy,...business}=JSON.parse(row.json);return {...business,pixKey:'51981436791'};}

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type {Product,Zone,Settings,Quote} from '../lib/types';
 export class AppError extends Error {constructor(message:string,public status=400){super(message);}}
-export const itemSchema=z.object({productId:z.string().min(1),quantity:z.number().int().min(1).max(30),addonIds:z.array(z.string()).max(10).default([]),note:z.string().trim().max(300).default('')});
+export const itemSchema=z.object({productId:z.string().min(1),quantity:z.number().int().min(1).max(30),addonIds:z.array(z.string()).max(10).default([]),flavors:z.array(z.string().max(40)).max(12).default([]),note:z.string().trim().max(300).default('')});
 export const quoteSchema=z.object({items:z.array(itemSchema).min(1).max(50),fulfillment:z.enum(['delivery','pickup']),zoneId:z.string().optional()});
 export const paymentSchema=z.discriminatedUnion('method',[
  z.object({method:z.literal('card'),cardType:z.enum(['credit','debit','food','meal']),banrisul:z.boolean()}).refine(p=>!p.banrisul||p.cardType==='debit','Cartão Banrisul é aceito somente no débito.'),
@@ -16,13 +16,22 @@ export function quote(input:z.infer<typeof quoteSchema>,catalog:Product[],zones:
  if(p.needsReview)throw new AppError(`${p.name}: opções em revisão. Consulte pelo WhatsApp.`,409);
  if(new Set(i.addonIds).size!==i.addonIds.length)throw new AppError('Adicionais repetidos.');
  const addons=i.addonIds.map(id=>{const a=catalog.find(a=>a.id===id&&a.isAddon&&a.available&&!a.archived);if(!a||!p.addonIds.includes(id))throw new AppError('Adicional não permitido para este produto.');return {id:a.id,name:a.name,price:a.price};});
+ const flavors=checkFlavors(p,i.flavors);
  const unitPrice=p.price+addons.reduce((s,a)=>s+a.price,0);
- return {productId:p.id,name:p.name,quantity:i.quantity,unitPrice,addons,note:i.note,total:unitPrice*i.quantity};
+ return {productId:p.id,name:p.name,quantity:i.quantity,unitPrice,addons,...(flavors.length?{flavors}:{}),note:i.note,total:unitPrice*i.quantity};
  });
  const zone=input.fulfillment==='delivery'?zones.find(z=>z.id===input.zoneId&&z.active):null;
  if(input.fulfillment==='delivery'&&!zone)throw new AppError('Selecione um bairro atendido para calcular a entrega.');
  const subtotal=items.reduce((s,i)=>s+i.total,0), deliveryFee=zone?.fee||0;
  return {items,subtotal,deliveryFee,total:subtotal+deliveryFee,zone:zone||null};
+}
+// Sabores vêm na ordem do cardápio, sem repetição e na quantidade exata pedida pelo produto.
+export function checkFlavors(p:Product,chosen:string[]):string[]{
+ if(!p.flavors){if(chosen.length)throw new AppError(`${p.name} não tem escolha de sabores.`);return [];}
+ if(new Set(chosen).size!==chosen.length)throw new AppError('Sabores repetidos.');
+ if(chosen.some(f=>!p.flavors!.options.includes(f)))throw new AppError(`${p.name}: sabor não disponível. Revise o carrinho.`,409);
+ if(chosen.length!==p.flavors.pick)throw new AppError(`${p.name}: escolha ${p.flavors.pick} ${p.flavors.pick===1?'opção':'sabores'}.`);
+ return p.flavors.options.filter(f=>chosen.includes(f));
 }
 export function shopStatus(s:Settings,now=new Date()){
  if(s.temporarilyClosed)return {open:false,message:'Pedidos pausados por enquanto'};
