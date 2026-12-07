@@ -3,6 +3,7 @@ import seedData from '../../data/seed.json';
 import menuUpdate from '../../data/menu-update-2026-12-06.json';
 import priceCorrections from '../../data/menu-price-corrections-2026-12-06.json';
 import drinksFix from '../../data/menu-drinks-fix-2026-12-06.json';
+import clientFeedback from '../../data/client-feedback-2026-12-06.json';
 
 // Subset of the Cloudflare D1 API used by the app. Production injects env.DB;
 // tests inject an adapter over node:sqlite (tests/sqlite-d1.ts).
@@ -68,6 +69,17 @@ async function applyImports(d:SqlDatabase){
    ...data.products.map(p=>q('INSERT INTO products(id,category_id,name,description,price,sort,is_addon,needs_review,source_name) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET category_id=excluded.category_id,name=excluded.name,description=excluded.description,price=excluded.price,sort=excluded.sort,is_addon=excluded.is_addon,needs_review=excluded.needs_review,source_name=excluded.source_name',p.id,p.categoryId,p.name,p.description,p.price,p.sort,+p.isAddon,+p.needsReview,p.sourceName)),
    ...Object.entries(data.sort).map(([productId,sort])=>q('UPDATE products SET sort=? WHERE id=?',sort,productId)),
    q('INSERT INTO imports VALUES(?,?)','menu-drinks-fix-2026-12-06',now)
+  ]);
+ }
+ if(!done.has('client-feedback-2026-12-06')){
+  const data=clientFeedback as unknown as {addons:Record<string,{name:string;price:number}>;addonCategories:string[];products:Record<string,{name:string;description:string}>;settings:{address:string}};
+  const addonIds=Object.keys(data.addons),marks=(n:number)=>Array(n).fill('?').join(',');
+  await d.batch([
+   ...Object.entries(data.addons).map(([id,a])=>q('UPDATE products SET name=?,price=?,available=1,archived=0 WHERE id=? AND is_addon=1',a.name,a.price,id)),
+   q(`INSERT OR IGNORE INTO product_addons(product_id,addon_id) SELECT p.id,a.id FROM products p JOIN products a ON a.id IN (${marks(addonIds.length)}) AND a.is_addon=1 WHERE p.is_addon=0 AND p.archived=0 AND p.category_id IN (${marks(data.addonCategories.length)})`,...addonIds,...data.addonCategories),
+   ...Object.entries(data.products).map(([id,p])=>q('UPDATE products SET name=?,description=? WHERE id=?',p.name,p.description,id)),
+   q("UPDATE settings SET json=json_set(json,'$.address',?) WHERE id=1",data.settings.address),
+   q('INSERT INTO imports VALUES(?,?)','client-feedback-2026-12-06',now)
   ]);
  }
 }

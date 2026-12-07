@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "cheddar": { "name": "Cheddar", "price": 100 },
+    "catupiry": { "name": "Catupiry", "price": 100 },
+    "cebola": { "name": "Cebola", "price": 100 },
+    "queijo-mussarela-fatia": { "name": "Queijo", "price": 400 },
+    "ovo": { "name": "Ovo", "price": 100 }
+  },
+  "addonCategories": ["xis", "hamburguer", "cachorro-quente", "bauru", "torrada"],
+  "products": {
+    "xis-4-sabores-frango-bacon-coracao-calabresa": {
+      "name": "Xis 4 sabores",
+      "description": "Escolha 4 sabores entre frango, bacon, coração, calabresa e bife. Diga quais nas observações."
+    }
+  },
+  "settings": {
+    "address": "Rua 3, casa 75 · Ipê, Guaíba/RS · 92707-500"
+  }
+}

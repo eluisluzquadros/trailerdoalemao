@@ -50,11 +50,10 @@ export function CinematicHero(){
    <div className="cinema-word" aria-hidden="true">NA CHAPA.</div>
    <div className="cinema-ring" aria-hidden="true"><span/><span/><span/></div>
    <div className="cinema-intro">
-    <span className="eyebrow"><span className="little-line"/>XIS GAÚCHO EM GUAÍBA</span>
     <h1>Seu próximo<br/><em>xis</em> começa<br/>aqui<span>.</span></h1>
     <p>Pão na chapa. Recheio no capricho.<br/>Entrega ou retirada no trailer.</p>
     <a className="button primary" href="#cardapio">Ver o cardápio <ArrowUpRight size={21}/></a>
-    <a className="cinema-location" href="#atendimento"><MapPin size={14}/> Santa Rita, Guaíba <ArrowUpRight size={13}/></a>
+    <a className="cinema-location" href="#atendimento"><MapPin size={14}/> Ipê, Guaíba <ArrowUpRight size={13}/></a>
    </div>
    <div className="xis-camera">
     <div className="xis-halo" aria-hidden="true"/>
