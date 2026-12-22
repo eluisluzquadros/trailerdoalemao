@@ -14,7 +14,7 @@ const db=()=>raw;
 before(async()=>{setDatabase(database);await ready();});
 const payload={items:[{productId:'xis-salada',quantity:2,addonIds:[] as string[],flavors:[] as string[],note:''}],fulfillment:'delivery' as const,zoneId:'guaiba-centro'};
 
-test('seed preserves 43 products, 5 add-ons and 24 delivery zones',async()=>{const p=await products();assert.equal(p.filter(p=>!p.isAddon).length,43);assert.equal(p.filter(p=>p.isAddon).length,5);assert.equal((await zones()).length,24);assert.equal(db().prepare('SELECT COUNT(*) n FROM orders').get()!.n,0);});
+test('seed preserves 61 products, 5 add-ons and 24 delivery zones',async()=>{const p=await products();assert.equal(p.filter(p=>!p.isAddon).length,61);assert.equal(p.filter(p=>p.isAddon).length,5);assert.equal((await zones()).length,24);assert.equal(db().prepare('SELECT COUNT(*) n FROM orders').get()!.n,0);});
 test('server computes R$61 and ignores manipulated client price',async()=>{const q=quote(quoteSchema.parse({...payload,items:[{...payload.items[0],price:1,unitPrice:1}]}),await products(),await zones());assert.equal(q.subtotal,5400);assert.equal(q.deliveryFee,700);assert.equal(q.total,6100);});
 test('delivery fees match city/bairro; pickup never charges delivery',async()=>{const p=await products(),z=await zones();assert.equal(quote({...payload,zoneId:'guaiba-ipe'},p,z).total,5700);assert.equal(quote({...payload,zoneId:'eldorado-do-sul-sans-souci'},p,z).total,6900);assert.equal(quote({...payload,fulfillment:'pickup'},p,z).total,5400);});
 test('unknown/disabled delivery zone cannot become free delivery',async()=>{const p=await products(),z=await zones();assert.throws(()=>quote({...payload,zoneId:'unknown'},p,z),/bairro/);assert.throws(()=>quote(payload,p,z.map(z=>({...z,active:false}))),/bairro/);});
@@ -72,12 +72,12 @@ test('cash validates exact-change choice, missing amount and amount below total'
  assert.ok(result.url);assert.equal(JSON.parse(String(db().prepare('SELECT payment_json FROM orders WHERE request_id=?').get(base.requestId)!.payment_json)).changeFor,10000);
  const exact=await checkout({...manualInput(),payment:{method:'cash',needsChange:false}},openTime);assert.ok(exact.url);
 });
-test('Pix is saved unpaid and QR availability is enforced',async()=>{
+test('Pix is saved unpaid and uses the fixed key, without QR Code',async()=>{
  const input={...manualInput(),payment:{method:'pix'}};
  assert.ok((await checkout(input,openTime)).url);
  assert.equal(db().prepare('SELECT payment_status FROM orders WHERE request_id=?').get(input.requestId)!.payment_status,'awaiting_collection');
- const s=await settings();db().prepare('UPDATE settings SET json=? WHERE id=1').run(JSON.stringify({...s,pixQrImage:'',pixCopyPaste:''}));
- try{await assert.rejects(()=>checkout({...manualInput(),payment:{method:'pix'}},openTime),/QR Code/);}finally{db().prepare('UPDATE settings SET json=? WHERE id=1').run(JSON.stringify(s));}
+ const s=await settings();db().prepare('UPDATE settings SET json=? WHERE id=1').run(JSON.stringify({...s,pixKey:'outra-chave',pixQrImage:'qr',pixCopyPaste:'copia'}));
+ try{const saved=await settings();assert.equal(saved.pixKey,'51981436791');assert.ok(!('pixQrImage' in saved)&&!('pixCopyPaste' in saved));assert.ok((await checkout({...manualInput(),payment:{method:'pix'}},openTime)).url);}finally{db().prepare('UPDATE settings SET json=? WHERE id=1').run(JSON.stringify(s));}
 });
 test('manual checkout rejects stale totals and closed shop',async()=>{
  const input={...manualInput(),payment:{method:'cash',needsChange:false}};

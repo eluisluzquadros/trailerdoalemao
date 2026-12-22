@@ -59,4 +59,4 @@ Conferido no Chrome em 320, 390, 768, 1024, 1280, 1440 e 1920 px: sem rolagem la
 
 Tema escuro (padrão) e claro em todo o site: home, carrinho, checkout, acompanhamento, login e painel. O botão fica no cabeçalho do site e no menu do painel; a escolha é salva no navegador (`trailer-tema`) e aplicada antes da primeira pintura (`src/lib/theme.ts`). As cores são tokens em `src/app/globals.css`; cabeçalho, rodapé, hero e menu do painel são escuros nos dois temas.
 
-Conferido no Chrome: troca, persistência ao recarregar e navegar, e contraste AA nos dois temas em home, checkout, login, Pedidos, Cardápio e Funcionamento; larguras de 320 e 390 px sem rolagem lateral. A tela de acompanhamento usa os mesmos componentes, mas não foi aberta com um pedido real.
+Conferido no Chrome: troca, persistência ao recarregar e navegar, e contraste AA nos dois temas em home, checkout, login, Pedidos, Cardápio e Funcionamento; larguras de 320 e 390 px sem rolagem lateral. A tela de acompanhamento foi aberta com um pedido Pix de teste no banco local, em 360 e 1280 px, nos dois temas; a chave Pix, que aparecia cortada no celular, agora ocupa a linha inteira.
