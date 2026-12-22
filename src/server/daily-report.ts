@@ -1,6 +1,6 @@
 import {ordersBetween} from './db';
 import {AppError} from './rules';
-import {businessDate,orderStatusLabel,paymentDescription,type DailyReport,type Order} from '../lib/types';
+import {businessDate,orderStatusLabel,paymentDescription,minutesBetween,type DailyReport,type Order} from '../lib/types';
 
 export function dayBounds(date:string){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date+'T00:00:00Z'))||new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date)throw new AppError('Informe uma data válida.');
@@ -20,8 +20,18 @@ export function summarizeDay(date:string,orders:Order[]):DailyReport{
  for(const item of o.quote.items){const key=item.productId+'|'+item.name;const product=productGroups.get(key)||{name:item.name,quantity:0,total:0};product.quantity+=item.quantity;product.total+=item.total;productGroups.set(key,product);}}
  return {date,orders,totals:{count:orders.length,active:valid.filter(o=>!['queued','completed'].includes(o.status)).length,queued:valid.filter(o=>o.status==='queued').length,completed:valid.filter(o=>o.status==='completed').length,cancelled:cancelled.length,paidCount:paid.length,received:sum(paid),pending:sum(valid.filter(o=>['pending','awaiting_collection'].includes(o.paymentStatus))),cancelledAmount:sum(cancelled),cancelledPaid:sum(cancelled.filter(o=>o.paymentStatus==='paid')),subtotal:sum(paid,'subtotal'),deliveryFees:sum(paid,'deliveryFee')},byStatus:['queued','received','preparing','ready','out_for_delivery','completed','cancelled'].map(status=>({status,count:orders.filter(o=>o.status===status).length})),byPayment:[...paymentGroups.values()],products:[...productGroups.values()].sort((a,b)=>b.quantity-a.quantity||a.name.localeCompare(b.name))};
 }
-export async function dailyReport(date=businessDate()){
- const bounds=dayBounds(date);return summarizeDay(date,await ordersBetween(bounds.start,bounds.end));
+// Do aceite à entrega/retirada. Pedidos da fila contam a partir da abertura, não da hora em que chegaram.
+export function meanMinutes(orders:Order[]):number|null{
+ const done=orders.filter(o=>o.status==='completed'&&o.acceptedAt&&o.completedAt);
+ return done.length?Math.round(done.reduce((s,o)=>s+minutesBetween(o.acceptedAt!,o.completedAt!),0)/done.length):null;
+}
+export async function dailyReport(date=businessDate(),now=new Date()){
+ const bounds=dayBounds(date),yesterday=(iso:string)=>new Date(new Date(iso).getTime()-86400000).toISOString();
+ // Hoje se compara com ontem até este mesmo horário; dias fechados, com o dia anterior inteiro.
+ const today=date===businessDate(now),end=today?now.toISOString():bounds.end;
+ const [list,before]=await Promise.all([ordersBetween(bounds.start,bounds.end),ordersBetween(yesterday(bounds.start),yesterday(end))]);
+ const previous=summarizeDay(date,before);
+ return {...summarizeDay(date,list),avgMinutes:meanMinutes(list),previous:{label:today?'ontem até este horário':'dia anterior',count:previous.totals.count,received:previous.totals.received,avgMinutes:meanMinutes(before)}};
 }
 export function reportCsv(report:DailyReport){
  // Quote all cells and neutralize spreadsheet formulas in customer-supplied text.

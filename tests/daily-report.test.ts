@@ -7,7 +7,7 @@ import {setDatabase,ready,orderById} from '../src/server/db';
 import {createTestDatabase} from './sqlite-d1';
 const {raw,database:testDatabase}=createTestDatabase('.local/daily-test-'+randomUUID()+'.sqlite');
 before(async()=>{setDatabase(testDatabase);await ready();});
-function fixture(overrides:Partial<Order>={}):Order{return {id:randomUUID(),number:1001,paymentStatus:'paid',status:'completed',fulfillment:'delivery',customer:{name:'Cliente',phone:'51999999999'},quote:{items:[{productId:'xis-salada',name:'Xis salada',quantity:2,unitPrice:2700,addons:[],note:'',total:5400}],subtotal:5400,deliveryFee:700,total:6100,zone:null},createdAt:'2026-10-13T22:00:00.000Z',reviewRequired:false,payment:{method:'card',cardType:'credit',banrisul:false},...overrides};}
+function fixture(overrides:Partial<Order>={}):Order{return {id:randomUUID(),number:1001,paymentStatus:'paid',status:'completed',fulfillment:'delivery',customer:{name:'Cliente',phone:'51999999999'},quote:{items:[{productId:'xis-salada',name:'Xis salada',quantity:2,unitPrice:2700,addons:[],note:'',total:5400}],subtotal:5400,deliveryFee:700,total:6100,zone:null},createdAt:'2026-10-13T22:00:00.000Z',acceptedAt:null,readyAt:null,departedAt:null,completedAt:null,pixClaimedAt:null,trackUrl:null,reviewRequired:false,payment:{method:'card',cardType:'credit',banrisul:false},...overrides};}
 test('daily date boundaries use Brasília midnight and reject impossible dates',()=>{
  assert.equal(businessDate(new Date('2026-10-14T02:59:59Z')),'2026-10-13');
  assert.deepEqual(dayBounds('2026-10-13'),{start:'2026-10-13T03:00:00.000Z',end:'2026-10-14T03:00:00.000Z'});

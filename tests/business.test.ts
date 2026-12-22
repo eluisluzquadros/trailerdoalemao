@@ -94,7 +94,7 @@ test('closed checkout requires explicit queue consent, persists queue and dedupl
  await assert.rejects(()=>checkout({...manualInput(),payment:input.payment,queueWhenClosed:false},closedTime),/fila/);
  assert.throws(()=>orderSchema.parse({...input,queueWhenClosed:'true'}));
 });
-test('queue consent during open hours creates an ordinary received order',async()=>{
+test('queue consent during open hours skips the queue and starts right away',async()=>{
  const input={...manualInput(),payment:{method:'card',cardType:'credit',banrisul:false},queueWhenClosed:true};
- await checkout(input,openTime);assert.equal(db().prepare('SELECT status FROM orders WHERE request_id=?').get(input.requestId)!.status,'received');
+ await checkout(input,openTime);assert.equal(db().prepare('SELECT status FROM orders WHERE request_id=?').get(input.requestId)!.status,'preparing');
 });

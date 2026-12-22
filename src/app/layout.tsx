@@ -7,6 +7,7 @@ import '@fontsource/dm-sans/600.css';
 import '@fontsource/dm-sans/700.css';
 import './globals.css';
 import '../styles/landing.css';
+import '../styles/operations.css';
 import {StoreProvider} from '@/components/store';
 import {Shell} from '@/components/shell';
 import {categories,products,zones,settings} from '@/server/db';

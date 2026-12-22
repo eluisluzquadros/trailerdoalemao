@@ -60,3 +60,15 @@ Conferido no Chrome em 320, 390, 768, 1024, 1280, 1440 e 1920 px: sem rolagem la
 Tema escuro (padrão) e claro em todo o site: home, carrinho, checkout, acompanhamento, login e painel. O botão fica no cabeçalho do site e no menu do painel; a escolha é salva no navegador (`trailer-tema`) e aplicada antes da primeira pintura (`src/lib/theme.ts`). As cores são tokens em `src/app/globals.css`; cabeçalho, rodapé, hero e menu do painel são escuros nos dois temas.
 
 Conferido no Chrome: troca, persistência ao recarregar e navegar, e contraste AA nos dois temas em home, checkout, login, Pedidos, Cardápio e Funcionamento; larguras de 320 e 390 px sem rolagem lateral. A tela de acompanhamento foi aberta com um pedido Pix de teste no banco local, em 360 e 1280 px, nos dois temas; a chave Pix, que aparecia cortada no celular, agora ocupa a linha inteira.
+
+## Operação: pedidos, avisos, estoque e compras — 22/12/2026
+
+Painel refeito conforme o mockup (indicadores, etapas, busca, pagamentos, mais vendidos, avisos) e novas telas Cozinha, Estoque, Relatórios e Entregas (motoboy). QR Code do Pix com valor, avisos ao cliente e baixa de estoque. Descrição em `README.md`; próximos passos em `ROADMAP.md`.
+
+- `npm test`: 51 testes aprovados. Cobrem fluxo por tipo de pagamento, fila, baixa única de estoque, sabores e adicionais, devolução no cancelamento, compras e ofertas, link do motoboy, avisos assinados, QR Code e leitura de quantidades digitadas.
+- TypeScript e build para Cloudflare aprovados. O pacote foi servido localmente no runtime do Workers: rotas públicas responderam 200, painel sem login 401 e link de motoboy inválido 404.
+- Fluxo completo exercitado pela API local: pedido, preparo, pronto, saída, entrega ou retirada com recebimento, contagem, compra e oferta.
+- QR Code: gerado pelo site, capturado da tela em 360, 390 e 1280 px e lido por um decodificador independente, com chave, valor e número corretos.
+- Telas conferidas no Chrome em 320, 390, 768, 1280 e 1440 px, nos dois temas.
+
+Não verificado: pagamento real pelo QR Code; se a chave do QR e a chave por telefone são da mesma conta; recebimento de notificação em aparelho real; uso em iPhone. As quantidades das receitas iniciais são estimativas, sem conferência da cozinha.

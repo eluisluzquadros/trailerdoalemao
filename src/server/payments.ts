@@ -3,6 +3,7 @@ import {randomBytes,randomUUID} from 'node:crypto';
 import {products,zones,settings,first,run,batch,stmt,type SqlStatement} from './db';
 import {hash,rateLimit} from './auth';
 import {AppError,orderSchema,quote,shopStatus} from './rules';
+import {autoStart} from './orders';
 // No payment provider is called: staff collect payment and confirm it manually.
 export function paymentConfig(){return {enabled:true,pix:true,testMode:false};}
 export async function checkout(raw:unknown,now=new Date()){
@@ -30,7 +31,8 @@ export async function checkout(raw:unknown,now=new Date()){
  // and UNIQUE(request_id)/UNIQUE(number) settle concurrent submissions.
  for(let attempt=0;attempt<3;attempt++){
   try{
-   await run("INSERT INTO orders(id,number,token_hash,request_id,request_hash,customer,fulfillment,quote,payment_status,checkout_url,created_at,payment_json,status) SELECT ?,COALESCE(MAX(number),1000)+1,?,?,?,?,?,?,?,?,?,?,? FROM orders",id,hash(token),input.requestId,requestHash,JSON.stringify(input.customer),input.fulfillment,JSON.stringify(calculated),'awaiting_collection',url,new Date().toISOString(),JSON.stringify(input.payment),closed?'queued':'received');
+   await run("INSERT INTO orders(id,number,token_hash,request_id,request_hash,customer,fulfillment,quote,payment_status,checkout_url,created_at,payment_json,status,accepted_at) SELECT ?,COALESCE(MAX(number),1000)+1,?,?,?,?,?,?,?,?,?,?,?,? FROM orders",id,hash(token),input.requestId,requestHash,JSON.stringify(input.customer),input.fulfillment,JSON.stringify(calculated),'awaiting_collection',url,new Date().toISOString(),JSON.stringify(input.payment),closed?'queued':'received',closed?null:now.toISOString());
+   if(!closed)await autoStart(id,now).catch(error=>console.error('[autoStart]',String(error)));
    return {url};
   }catch(error){
    if(!/UNIQUE/i.test(String(error)))throw error;

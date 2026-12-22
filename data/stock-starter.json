@@ -1,0 +1,29 @@
+{
+  "ingredients": [
+    ["pao-xis","Pão de xis","un"],["pao-hamburguer","Pão de hambúrguer","un"],["pao-dog","Pão de cachorro-quente","un"],["massa-pastel","Massa de pastel","un"],["batata","Batata para fritar","g"],
+    ["maionese","Maionese caseira","g"],["graos","Grãos (milho e ervilha)","g"],["alface","Alface","g"],["tomate","Tomate","g"],["queijo","Queijo mussarela","g"],["ovo-un","Ovo","un"],["catchup","Catchup","g"],["mostarda","Mostarda","g"],["cebola-g","Cebola","g"],
+    ["cheddar-g","Cheddar","g"],["catupiry-g","Catupiry","g"],["frango","Frango desfiado","g"],["bacon","Bacon","g"],["coracao","Coração de frango","g"],["calabresa","Calabresa","g"],["bife","Bife","g"],["file","Filé","g"],["picanha","Picanha","g"],["lombo","Lombo de porco","g"],["abacaxi","Abacaxi","g"],
+    ["strogonoff","Strogonoff pronto","g"],["fricasse","Fricassê pronto","g"],["salsicha","Salsicha","un"],["linguica","Linguiça","un"],["hamburguer-carne-un","Hambúrguer de carne","un"],["hamburguer-frango-un","Hambúrguer de frango","un"],["carne-moida","Carne moída","g"],["chocolate","Chocolate","g"]
+  ],
+  "categories": {
+    "xis": {"pao-xis":1,"maionese":30,"graos":30,"alface":20,"tomate":40,"queijo":40,"ovo-un":1},
+    "cachorro-quente": {"pao-dog":1,"maionese":30,"graos":30,"alface":20,"tomate":40,"queijo":40,"catchup":15,"mostarda":10},
+    "hamburguer": {"pao-hamburguer":1,"maionese":30,"alface":20,"tomate":40,"queijo":40,"catchup":15,"ovo-un":1},
+    "pastel": {"massa-pastel":1}
+  },
+  "products": {
+    "xis-calabresa":{"calabresa":120},"xis-frango":{"frango":120},"xis-fricasse":{"fricasse":120},"xis-frango-catupiry":{"frango":120,"catupiry-g":40},"xis-strogonoff":{"strogonoff":120},"xis-bacon":{"bacon":80},"xis-coracao":{"coracao":120},
+    "xis-5-sabores-frango-bacon-coracao-calabresa-bife":{"frango":40,"bacon":30,"coracao":40,"calabresa":40,"bife":40},"xis-file":{"file":120},"xis-picanha":{"picanha":120},"xis-lombo-de-porco-c-abacaxi":{"lombo":120,"abacaxi":40},"xis-lombo":{"lombo":120},
+    "dog-1-salsicha":{"salsicha":1},"dog-2-salsichas":{"salsicha":2},"dog-1-linguica":{"linguica":1},"dog-2-linguicas":{"linguica":2},"dog-frango":{"frango":120},
+    "hamburguer-carne":{"hamburguer-carne-un":1},"hamburguer-frango":{"hamburguer-frango-un":1},"hamburguer-coracao":{"coracao":100},"hamburguer-bacon":{"hamburguer-carne-un":1,"bacon":50},"hamburguer-strogonoff":{"strogonoff":100},"hamburguer-file":{"file":120},
+    "pastel-carne":{"carne-moida":80},"pastel-frango":{"frango":80},"pastel-calabresa":{"calabresa":80},"pastel-coracao":{"coracao":80},"pastel-queijo":{"queijo":80},"pastel-frango-com-catupiry":{"frango":60,"catupiry-g":30},"pastel-chocolate":{"chocolate":60},
+    "fritas-250g":{"batata":250},"fritas-500g":{"batata":500},"fritas-250g-cheddar-catupiry-bacon-ou-calabresa":{"batata":250},"fritas-500g-cheddar-catupiry-bacon-ou-calabresa":{"batata":500},
+    "cheddar":{"cheddar-g":30},"catupiry":{"catupiry-g":30},"ovo":{"ovo-un":1},"cebola":{"cebola-g":20},"queijo-mussarela-fatia":{"queijo":20}
+  },
+  "flavors": {
+    "xis-2-sabores":{"Frango":{"frango":70},"Bacon":{"bacon":50},"Coração":{"coracao":70},"Calabresa":{"calabresa":70}},
+    "xis-4-sabores-frango-bacon-coracao-calabresa":{"Frango":{"frango":45},"Bacon":{"bacon":30},"Coração":{"coracao":45},"Calabresa":{"calabresa":45},"Bife":{"bife":45}},
+    "combo-hamburguer-somente-carne":{"Carne":{"hamburguer-carne-un":1},"Frango":{"hamburguer-frango-un":1}}
+  },
+  "unitCategory": "bebidas"
+}

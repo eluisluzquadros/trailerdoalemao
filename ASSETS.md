@@ -19,3 +19,5 @@ Imagens geradas por IA a partir de `docs/mockup_nano_banana3/`, recortadas e com
 - `public/images/mapa-trailer.svg`: mapa desenhado com dados do OpenStreetMap (ODbL, crédito exibido na página), centrado na ficha do trailer no Google Maps (-30.096505, -51.3180618). Some da página se o link do mapa no painel apontar para outra ficha.
 
 Produtos sem imagem correspondente usam ícones por categoria (src/components/food-icons.tsx), um por categoria, iguais no filtro e no card. As capturas do Instagram em docs/fotos_instagram/ ficam como referência e não são usadas no site.
+
+`src/app/icon.png`, `src/app/apple-icon.png` e `public/images/app-*.png` (22/12/2026): ícones do site e das notificações, preparados a partir do logotipo.

@@ -10,7 +10,7 @@ import {businessDate,money} from '@/lib/types';
 export function Shell({children}:{children:React.ReactNode}){
  const {catalog,cart,cartOpen,setCartOpen,change,remove}=useStore();const path=usePathname(),[nav,setNav]=useState(false);
  const count=cart.reduce((s,i)=>s+i.quantity,0),subtotal=cart.reduce((s,i)=>s+i.quantity*i.unitPrice,0);
- const admin=path.startsWith('/admin');
+ const admin=path.startsWith('/admin')||path.startsWith('/entrega');
  const [showTop,setShowTop]=useState(false);
  useEffect(()=>{const onScroll=()=>setShowTop(window.scrollY>700);onScroll();window.addEventListener('scroll',onScroll,{passive:true});return ()=>window.removeEventListener('scroll',onScroll);},[]);
  const floatingCart=!admin&&count>0&&path!=='/checkout';

@@ -7,3 +7,5 @@ export function connectCloudflareDatabase(){
  if(!database)throw new Error('Binding D1 "DB" ausente. Confira wrangler.jsonc.');
  setDatabase(database);
 }
+// Termina depois da resposta (avisos ao cliente), sem fazer a equipe esperar.
+export function later(work:Promise<unknown>){const safe=work.catch(error=>console.error('[later]',String(error)));try{getCloudflareContext().ctx.waitUntil(safe);}catch{}}
