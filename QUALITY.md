@@ -46,3 +46,17 @@ Validação: 24 testes de regras/negócio passaram; TypeScript e build de produ�
 Fila fora do horário e legibilidade: 26 testes aprovados e build concluído. Teste HTTP isolado confirmou recusa sem consentimento, persistência em queued, bloqueio de atendimento antes da abertura e liberação depois. Browser confirmou botão habilitado após marcar consentimento. Endereço/horários/entrega em 16px; rodapé em 14–16px; painel com menu e tabela em 15px, informações auxiliares em 13–14px. Conferência visual em desktop registrada em docs/checkout-fila-atendimento.png, docs/informacoes-fontes-maiores.png e docs/painel-fontes-maiores.png.
 
 Etapas e fechamento diário: 31 testes aprovados, TypeScript e build aprovados. Cobertura de limites de meia-noite em Brasília, data inválida/bissexto, 501 pedidos no mesmo dia, totais de recebidos/pendentes/cancelados/estornados, itens e modalidades, CSV com proteção contra fórmulas. Teste HTTP isolado confirmou autenticação obrigatória para relatório/CSV, data inválida rejeitada e fluxo completo de pedidos. Browser confirmou filtros sem alteração dos totais, consulta do dia anterior sem pedidos e restauração de Hoje com 2 pedidos e R$ 175,00 confirmados; conferência mobile sem overflow horizontal de página. Nenhum pedido existente foi alterado durante a conferência. Evidência: docs/painel-fechamento-diario.png.
+
+## Redesign da landing — 22/12/2026
+
+Home refeita conforme `docs/mockup_nano_banana3`: tema escuro, hero com ingredientes animados, faixa em movimento, seção "Do jeito gaúcho", cardápio com 6 destaques e botão para a lista completa, localização com mapa e horários agrupados, novo rodapé. A sequência fixada (pin) da hero anterior foi removida.
+
+Não foram copiados do mockup por não serem verdadeiros: nota 4.9, "+10 mil pedidos", "Cachoeirinha, RS", horários e preços divergentes. Esses dados vêm do cadastro.
+
+Conferido no Chrome em 320, 390, 768, 1024, 1280, 1440 e 1920 px: sem rolagem lateral; destaques → 61 itens, busca sem acento, busca vazia, modal, inclusão no carrinho e taxas de entrega; movimento reduzido sem animações ativas; contraste AA nos textos fora da hero. TypeScript aprovado. Dois testes de `tests/business.test.ts` falham (contagem de 43 produtos no seed e "QR Code" do Pix) por estarem desatualizados em relação ao servidor, que não foi alterado aqui. Build de produção não executado nesta data: disco cheio na máquina.
+
+## Temas claro e escuro — 22/12/2026
+
+Tema escuro (padrão) e claro em todo o site: home, carrinho, checkout, acompanhamento, login e painel. O botão fica no cabeçalho do site e no menu do painel; a escolha é salva no navegador (`trailer-tema`) e aplicada antes da primeira pintura (`src/lib/theme.ts`). As cores são tokens em `src/app/globals.css`; cabeçalho, rodapé, hero e menu do painel são escuros nos dois temas.
+
+Conferido no Chrome: troca, persistência ao recarregar e navegar, e contraste AA nos dois temas em home, checkout, login, Pedidos, Cardápio e Funcionamento; larguras de 320 e 390 px sem rolagem lateral. A tela de acompanhamento usa os mesmos componentes, mas não foi aberta com um pedido real.
